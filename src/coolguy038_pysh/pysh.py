@@ -94,12 +94,13 @@ with config_path.open("rb") as f:
 	config = tomllib.load(f)
 
 
-variables = {"USERPROFILE": Path.home(), "USER": config["User"], "SHELL": sys.executable, "HOME": Path.home()}
+variables = {"$USERPROFILE": Path.home(), "$USER": config["User"], "$SHELL": sys.executable, "$HOME": Path.home(), "~": Path.home()}
 
 
 def expand_vars(text):
+
 	for name, value in variables.items():
-		text = text.replace(f"${name}", str(value))
+		text = text.replace(f"{name}", str(value))
 	return text
 
 
