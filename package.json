@@ -1,5 +1,8 @@
 {
-  "dependencies": {},
+  "scripts": {
+    "build:css": "tailwindcss -i ./input.css -o ./output.css --minify",
+    "watch:css": "tailwindcss -i ./input.css -o ./output.css --watch"
+  },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
     "daisyui": "^5.8.3",
